@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  background-color: #010102;
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== "Creative Design" handwriting reveal (left-to-right trim/wipe) ===== */
+@keyframes write-reveal {
+  from {
+    clip-path: inset(-0.35em 100% -0.55em -0.25em);
+  }
+  to {
+    clip-path: inset(-0.35em -0.25em -0.55em -0.25em);
+  }
+}
+
+.animate-write {
+  animation: write-reveal 1.8s cubic-bezier(0.45, 0, 0.25, 1) both;
+}
