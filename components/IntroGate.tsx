@@ -21,6 +21,7 @@ const useIsomorphicLayoutEffect =
 export default function IntroGate({ children }: { children: ReactNode }) {
   const [revealed, setRevealed] = useState(false);
   const [skip, setSkip] = useState(false);
+  const [veil, setVeil] = useState(true);
 
   // Decide before paint whether to skip, so repeat visits don't flash the overlay.
   useIsomorphicLayoutEffect(() => {
@@ -43,13 +44,19 @@ export default function IntroGate({ children }: { children: ReactNode }) {
   return (
     <>
       {!skip && <Loader onReveal={handleReveal} onComplete={handleComplete} />}
-      <div
-        className={`transition-opacity duration-700 ease-out ${
-          revealed ? "opacity-100" : "opacity-0"
-        }`}
-      >
-        {revealed ? children : null}
-      </div>
+      {/* Placeholder keeps exactly one <main> landmark on the page while the
+          loader runs; the real content (with its own <main>) replaces it. */}
+      {revealed ? children : <main aria-busy="true" />}
+      {/* Content fade-in: a page-coloured veil fades out over the content
+          (same look as fading the content itself, but the text always keeps
+          its real contrast). Removed once the fade is done. */}
+      {revealed && veil && (
+        <div
+          aria-hidden="true"
+          className="intro-veil pointer-events-none fixed inset-0 z-[65] bg-hero"
+          onAnimationEnd={() => setVeil(false)}
+        />
+      )}
     </>
   );
 }

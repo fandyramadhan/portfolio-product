@@ -39,7 +39,7 @@ export default function JournalSection() {
                   <ArrowUpRight className="h-5 w-5" />
                 </span>
               </div>
-              <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.18em] text-white/40">
+              <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.18em] text-white/60">
                 {n.date} · {n.read}
               </p>
               <h3 className="mt-2 text-xl font-semibold leading-snug text-white transition-colors group-hover:text-accent sm:text-2xl">

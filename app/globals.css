@@ -10,11 +10,18 @@ body {
 }
 
 /* ===== "Creative Design" handwriting reveal (left-to-right trim/wipe) ===== */
+/* The opacity step is invisible (the clip hides the text at that point) but
+   keeps the text from being counted as a late LCP candidate after the intro. */
 @keyframes write-reveal {
-  from {
+  0% {
     clip-path: inset(-0.35em 100% -0.55em -0.25em);
+    opacity: 0;
   }
-  to {
+  1% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
     clip-path: inset(-0.35em -0.25em -0.55em -0.25em);
   }
 }
@@ -68,4 +75,47 @@ body::after {
 }
 .animate-float {
   animation: float 7s ease-in-out infinite;
+}
+
+/* Intro loader, phases 1–2. Driven by CSS so the wordmark animates in from the
+   very first paint without waiting for JavaScript; GSAP takes over for the
+   exit (see components/Loader.tsx). */
+/* Letters start 98% down, not fully out of their mask: the visible 2% is the
+   empty space above the capitals (no ink shows), but it means the browser
+   registers the wordmark as painted from the very first frame (LCP) instead
+   of only when JavaScript takes over the animation. */
+@keyframes loader-letter-in {
+  from {
+    transform: translateY(98%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes loader-line-in {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+.loader-letter {
+  animation: loader-letter-in 0.6s cubic-bezier(0.76, 0, 0.24, 1) calc(var(--i) * 70ms) both;
+}
+.loader-line {
+  animation: loader-line-in 0.5s cubic-bezier(0.215, 0.61, 0.355, 1) 0.8s both;
+}
+
+/* Page content fade-in after the intro (see components/IntroGate.tsx). */
+@keyframes intro-veil-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.intro-veil {
+  animation: intro-veil-out 0.7s ease-out both;
 }

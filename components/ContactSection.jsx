@@ -77,7 +77,7 @@ export default function ContactSection() {
       />
 
       <div className="relative px-6 sm:px-14 lg:px-24">
-        <p className="mb-6 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-white/50">
+        <p className="mb-6 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-white/60">
           <span className="text-accent">(09)</span>
           <span>Contact</span>
           <span className="h-px w-10 bg-white/20" />
@@ -98,7 +98,7 @@ export default function ContactSection() {
 
         <div className="mt-14 grid gap-10 border-t border-white/10 pt-10 lg:grid-cols-12">
           <div className="lg:col-span-7" data-reveal>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/40">Drop me a line</p>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/60">Drop me a line</p>
             <div className="mt-4 flex flex-wrap items-center gap-4">
               <a
                 href={`mailto:${site.email}`}
@@ -123,7 +123,7 @@ export default function ContactSection() {
 
           <div className="grid grid-cols-2 gap-8 lg:col-span-4 lg:col-start-9" data-reveal>
             <div>
-              <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-white/40">Menu</p>
+              <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-white/60">Menu</p>
               <ul className="space-y-2 text-sm">
                 {nav.map((n) => (
                   <li key={n.href}>
@@ -135,7 +135,7 @@ export default function ContactSection() {
               </ul>
             </div>
             <div>
-              <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-white/40">Socials</p>
+              <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-white/60">Socials</p>
               <ul className="space-y-2 text-sm">
                 {socials.map((s) => (
                   <li key={s.label}>
@@ -152,7 +152,7 @@ export default function ContactSection() {
               </ul>
             </div>
             <div className="col-span-2">
-              <p className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-white/40">Local time</p>
+              <p className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-white/60">Local time</p>
               <p className="text-sm text-white/80">
                 <LocalTime /> · {site.location}
               </p>
@@ -160,7 +160,7 @@ export default function ContactSection() {
           </div>
         </div>
 
-        <div className="mt-20 flex flex-col-reverse items-start justify-between gap-4 border-t border-white/10 py-6 text-xs text-white/40 sm:flex-row sm:items-center">
+        <div className="mt-20 flex flex-col-reverse items-start justify-between gap-4 border-t border-white/10 py-6 text-xs text-white/60 sm:flex-row sm:items-center">
           <p>
             © {new Date().getFullYear()} {site.brand}. Designed &amp; built with care.
           </p>

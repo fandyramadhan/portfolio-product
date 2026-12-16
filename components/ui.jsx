@@ -2,7 +2,7 @@
 export function SectionLabel({ index, children, className = "" }) {
   return (
     <p
-      className={`flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-white/50 ${className}`}>
+      className={`flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-white/60 ${className}`}>
       <span className="text-accent">({index})</span>
       <span>{children}</span>
       <span className="h-px w-10 bg-white/20" />

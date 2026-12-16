@@ -27,27 +27,22 @@ export default function Loader({ onReveal, onComplete }: LoaderProps) {
       // cubic-bezier(0.76, 0, 0.24, 1) expressed as an SVG path for CustomEase
       const brandEase = CustomEase.create("brandEase", "M0,0 C0.76,0 0.24,1 1,1");
 
-      // Initial state (set by GSAP so it fully owns the transform — no conflict
-      // with an inline `transform`, which would otherwise stack and hide them).
-      gsap.set(".loader-letter", { yPercent: 110 });
-      gsap.set(".loader-wordmark", { autoAlpha: 1 });
-      gsap.set(".loader-line", { width: "0%" });
+      // Phases 1–2 run as CSS animations from the first paint (globals.css):
+      //   Phase 1 (0s → 0.8s): letters slide UP one by one
+      //   Phase 2 (0.8s → 1.6s): hold — underline draws under the wordmark
+      // The timeline below starts at the same clock as those CSS animations,
+      // so phases 3–4 keep their original timing.
+      const cssAnim = overlayRef.current
+        ?.querySelector(".loader-letter")
+        ?.getAnimations()[0];
+      const elapsed = Math.min(Number(cssAnim?.currentTime ?? 0) / 1000, 1.6);
 
       const tl = gsap.timeline();
 
-      // Phase 1 (0s → 0.8s): letters slide UP one by one
-      tl.to(
-        ".loader-letter",
-        { yPercent: 0, duration: 0.6, ease: brandEase, stagger: 0.07 },
-        0,
-      );
-
-      // Phase 2 (0.8s → 1.6s): hold — underline draws under the wordmark
-      tl.to(
-        ".loader-line",
-        { width: "100%", duration: 0.5, ease: "power3.out" },
-        0.8,
-      );
+      // Hand the letters and the line from CSS over to GSAP (no visual jump:
+      // both CSS animations have finished by now and end on these values).
+      tl.set(".loader-letter", { animation: "none", yPercent: 0 }, 1.6);
+      tl.set(".loader-line", { animation: "none", width: "100%" }, 1.6);
 
       // Phase 3 (1.6s → 2.1s): letters slide DOWN and out
       tl.to(
@@ -68,6 +63,8 @@ export default function Loader({ onReveal, onComplete }: LoaderProps) {
         },
         2.0,
       );
+
+      tl.time(elapsed);
     },
     { scope: overlayRef },
   );
@@ -78,20 +75,21 @@ export default function Loader({ onReveal, onComplete }: LoaderProps) {
       className="fixed inset-0 z-[9999] flex items-center justify-center bg-black"
     >
       <div className="relative">
-        <h1 className="loader-wordmark flex font-semibold leading-none tracking-widest text-white opacity-0 text-[80px] md:text-[120px]">
+        <div aria-hidden="true" className="loader-wordmark flex font-semibold leading-none tracking-widest text-white text-[80px] md:text-[120px]">
           {BRAND.split("").map((ch, i) => (
             <span key={i} className="inline-block overflow-hidden">
-              <span className="loader-letter inline-block will-change-transform">
+              <span
+                className="loader-letter inline-block will-change-transform"
+                style={{ "--i": i } as React.CSSProperties}>
                 {ch}
               </span>
             </span>
           ))}
-        </h1>
+        </div>
 
         {/* Underline */}
         <span
           className="loader-line absolute -bottom-2 left-0 block h-[2px] bg-white"
-          style={{ width: 0 }}
         />
       </div>
     </div>

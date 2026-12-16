@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { process } from "@/data/content";
 import { SectionLabel, SectionTitle } from "@/components/ui";
+import Icon from "@/components/Icon";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -66,7 +67,7 @@ export default function ProcessSection() {
               </div>
               <div>
                 <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-lg text-accent transition-all duration-500 group-hover:rotate-[-8deg] group-hover:bg-accent group-hover:text-black">
-                  <i className={step.icon} aria-hidden="true" />
+                  <Icon name={step.icon} />
                 </span>
                 <h3 className="font-belanosima text-3xl font-bold uppercase text-white">
                   {step.title}

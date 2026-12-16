@@ -54,7 +54,7 @@ export default function ClientLogos() {
   return (
     <section aria-label="Clients" className="relative px-6 pb-8 sm:px-14 lg:px-24">
       <div className="flex flex-col gap-8 border-y border-white/10 py-10 lg:flex-row lg:items-center lg:gap-14">
-        <p className="shrink-0 font-mono text-xs uppercase tracking-[0.2em] text-white/50 lg:w-48">
+        <p className="shrink-0 font-mono text-xs uppercase tracking-[0.2em] text-white/60 lg:w-48">
           Trusted by product teams at
         </p>
         <div className="relative flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
@@ -63,7 +63,7 @@ export default function ClientLogos() {
               <li
                 key={i}
                 aria-hidden={i >= clients.length}
-                className="flex items-center gap-3 text-white/40 transition-colors duration-300 hover:text-accent">
+                className="flex items-center gap-3 text-white/60 transition-colors duration-300 hover:text-accent">
                 {marks[c.mark]}
                 <span className="whitespace-nowrap text-xl font-semibold tracking-tight">{c.name}</span>
               </li>

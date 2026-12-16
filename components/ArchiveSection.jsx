@@ -55,13 +55,13 @@ export default function ArchiveSection() {
             All projects
           </h2>
         </div>
-        <p className="hidden font-mono text-xs uppercase tracking-[0.2em] text-white/40 sm:block">
+        <p className="hidden font-mono text-xs uppercase tracking-[0.2em] text-white/60 sm:block">
           {String(archive.length).padStart(2, "0")} projects · 2023 — 2025
         </p>
       </div>
 
       {/* Header row */}
-      <div className="hidden grid-cols-12 gap-6 border-b border-white/10 pb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-white/40 md:grid">
+      <div className="hidden grid-cols-12 gap-6 border-b border-white/10 pb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-white/60 md:grid">
         <span className="col-span-5">Project</span>
         <span className="col-span-3">Type</span>
         <span className="col-span-3">Role</span>

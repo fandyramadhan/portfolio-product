@@ -47,7 +47,7 @@ function ProjectCard({ p, i, total }) {
                 <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold text-black">
                   {p.year}
                 </span>
-                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/50">
+                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/60">
                   {p.category}
                 </span>
               </div>
@@ -67,7 +67,7 @@ function ProjectCard({ p, i, total }) {
                     <dd className="font-belanosima text-3xl font-bold text-white sm:text-4xl">
                       {m.value}
                     </dd>
-                    <dt className="mt-1 text-xs text-white/50">{m.label}</dt>
+                    <dt className="mt-1 text-xs text-white/60">{m.label}</dt>
                   </div>
                 ))}
               </dl>

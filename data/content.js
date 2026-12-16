@@ -39,16 +39,6 @@ export const hero = {
   },
 };
 
-export const marquee = [
-  "Product Design",
-  "UI/UX",
-  "Design Systems",
-  "Prototyping",
-  "React & Next.js",
-  "Motion",
-  "UX Research",
-];
-
 export const about = {
   label: "About",
   // Keep this short (± 10 words) — it's set in a huge display font.

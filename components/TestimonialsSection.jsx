@@ -55,7 +55,7 @@ export default function TestimonialsSection() {
               </span>
               <span>
                 <span className="block font-semibold">{t.name}</span>
-                <span className={`block text-xs ${i === 1 ? "text-black/60" : "text-white/50"}`}>
+                <span className={`block text-xs ${i === 1 ? "text-black/60" : "text-white/60"}`}>
                   {t.role}
                 </span>
               </span>

@@ -45,6 +45,14 @@ export default function AboutSection() {
 
       // Word-by-word light-up, scrubbed to scroll.
       if (!reduce) {
+        // Dim the words only once the statement scrolls into view, so the
+        // text keeps full contrast until it is actually about to be read.
+        ScrollTrigger.create({
+          trigger: ".about-statement",
+          start: "top bottom",
+          once: true,
+          onEnter: () => gsap.set(".about-word", { opacity: 0.12 }),
+        });
         gsap.fromTo(
           ".about-word",
           { opacity: 0.12 },
@@ -52,6 +60,7 @@ export default function AboutSection() {
             opacity: 1,
             ease: "none",
             stagger: 0.1,
+            immediateRender: false,
             scrollTrigger: {
               trigger: ".about-statement",
               start: "top 85%",
@@ -156,17 +165,17 @@ export default function AboutSection() {
 
         <dl className="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/10 pt-10 lg:col-span-6 lg:col-start-7 lg:border-t-0 lg:pt-0">
           {about.stats.map((s) => (
-            <div key={s.label} data-reveal className="border-l border-white/10 pl-5">
-              <dt className="sr-only">{s.label}</dt>
+            <div key={s.label} data-reveal className="flex flex-col border-l border-white/10 pl-5">
+              {/* dt must precede dd in the markup; `order-last` keeps the label visually below. */}
+              <dt className="order-last mt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-white/60">
+                {s.label}
+              </dt>
               <dd className="font-belanosima text-6xl font-bold leading-none text-white sm:text-7xl">
                 <span className="about-stat" data-value={s.value}>
                   {s.value}
                 </span>
                 <span className="text-accent">{s.suffix}</span>
               </dd>
-              <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-white/50">
-                {s.label}
-              </p>
             </div>
           ))}
         </dl>

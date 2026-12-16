@@ -144,7 +144,7 @@ export default function SiteHeader() {
                   onClick={go(item.href)}
                   tabIndex={open ? 0 : -1}
                   className="menu-link-inner group flex items-baseline gap-4 font-belanosima text-[13vw] font-bold uppercase leading-[0.95] text-white transition-colors hover:text-accent sm:text-[9vw] lg:text-[6.5vw]">
-                  <span className="font-mono text-xs font-normal text-white/40 sm:text-sm">
+                  <span className="font-mono text-xs font-normal text-white/60 sm:text-sm">
                     0{i + 1}
                   </span>
                   <span className="transition-transform duration-500 group-hover:translate-x-4">
@@ -158,7 +158,7 @@ export default function SiteHeader() {
 
         <div className="relative flex flex-col gap-6 border-t border-white/10 pt-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="menu-fade">
-            <p className="font-mono text-xs uppercase tracking-widest text-white/40">Say hello</p>
+            <p className="font-mono text-xs uppercase tracking-widest text-white/60">Say hello</p>
             <a
               href={`mailto:${site.email}`}
               tabIndex={open ? 0 : -1}
