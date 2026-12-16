@@ -1,29 +1,9 @@
 import ScrambleText from "@/components/ScrambleText";
+import { hero } from "@/data/content";
 
 export default function HeroSection() {
   return (
-    <section className="relative h-screen min-h-[700px] w-full overflow-hidden bg-hero text-white">
-      {/* ===== Top Navigation ===== */}
-      <nav className="absolute inset-x-0 top-0 z-40 flex items-center justify-between px-8 py-6 sm:px-14 sm:py-8 lg:px-24">
-        <div
-          className="flex animate-slide-in-down items-center gap-2"
-          style={{ animationDelay: "300ms" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/assets/logo-ipsum.svg"
-            alt="logoipsum"
-            className="h-7 w-auto sm:h-8"
-          />
-        </div>
-
-        <button
-          aria-label="Open menu"
-          className="animate-slide-in-down text-2xl text-white transition-opacity hover:opacity-70 sm:text-3xl"
-          style={{ animationDelay: "300ms" }}>
-          <i className="fa-solid fa-bars" />
-        </button>
-      </nav>
-
+    <section id="home" className="relative h-screen min-h-[700px] w-full overflow-hidden bg-hero text-white">
       {/* ===== Giant PORTFOLIO text (behind the figure) ===== */}
       <h1 className="pointer-events-none absolute inset-x-0 top-1/2 z-10 flex -translate-y-[58%] justify-center px-8 sm:px-14 lg:px-24">
         <span
@@ -43,7 +23,7 @@ export default function HeroSection() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/assets/img-hero.webp"
-          alt="Creative designer"
+          alt="Product designer portrait"
           className="h-[88vh] max-h-[1100px] w-auto animate-fade-in object-contain object-bottom"
           style={{ animationDelay: "2700ms" }}
         />
@@ -55,7 +35,7 @@ export default function HeroSection() {
           <span
             className="block animate-write font-dancing text-5xl font-semibold text-accent sm:text-6xl md:text-7xl"
             style={{ animationDelay: "3800ms" }}>
-            Creative Design
+            {hero.script}
           </span>
         </span>
       </div>
@@ -67,19 +47,16 @@ export default function HeroSection() {
           className="max-w-md animate-slide-in-left"
           style={{ animationDelay: "900ms" }}>
           <h2 className="font-inter text-xl font-bold tracking-tight text-white sm:text-2xl">
-            Designing Digital Experiences
+            {hero.title}
           </h2>
           <p className="mt-5 font-inter text-sm leading-relaxed text-white/60 sm:text-base">
-            Creating modern interfaces, immersive visuals, and intelligent
-            digital products that blend creativity with technology. Every
-            project is crafted to deliver impact, clarity, and memorable user
-            experiences.
+            {hero.intro}
           </p>
         </div>
 
         {/* About Me card */}
         <div
-          className="flex w-[380px] max-w-full items-stretch gap-5 rounded-3xl border border-white/10 bg-white/5 p-4 backdrop-blur-md animate-slide-in-right"
+          className="hidden w-[380px] sm:flex max-w-full items-stretch gap-5 rounded-3xl border border-white/10 bg-white/5 p-4 backdrop-blur-md animate-slide-in-right"
           style={{ animationDelay: "900ms" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -89,15 +66,15 @@ export default function HeroSection() {
           />
 
           <div className="flex flex-col justify-center py-1">
-            <h3 className="font-inter text-lg font-bold text-white">About Me</h3>
+            <h3 className="font-inter text-lg font-bold text-white">{hero.card.title}</h3>
             <p className="mt-1 font-inter text-sm leading-snug text-white/60">
-              Passionate about creativity and always eager to learn new things.
+              {hero.card.text}
             </p>
 
             <a
-              href="#"
+              href="#about"
               className="group mt-4 inline-flex items-center gap-2 font-inter text-base font-medium text-white transition-opacity hover:opacity-70">
-              See more
+              {hero.card.cta}
               <svg
                 viewBox="0 0 24 24"
                 fill="none"

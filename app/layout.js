@@ -1,5 +1,6 @@
+import "lenis/dist/lenis.css";
 import "./globals.css";
-import { Inter, Belanosima, Dancing_Script } from "next/font/google";
+import { Inter, Belanosima, Dancing_Script, JetBrains_Mono } from "next/font/google";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -21,10 +22,23 @@ const dancingScript = Dancing_Script({
   display: "swap",
 });
 
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
 export const metadata = {
-  title: "Creative Design Portfolio",
+  title: "CODESIGN — Product Designer & Engineer",
   description:
-    "Designing digital experiences — modern interfaces, immersive visuals, and intelligent digital products.",
+    "Portfolio of a product designer & engineer who designs and builds digital products end-to-end — UX research, UI, design systems and production-ready frontend.",
+  openGraph: {
+    title: "CODESIGN — Product Designer & Engineer",
+    description:
+      "Designing and building digital products end-to-end — from research to production-ready code.",
+    images: ["/assets/projects/orbit.webp"],
+  },
 };
 
 export default function RootLayout({ children }) {
@@ -37,7 +51,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body
-        className={`${inter.variable} ${belanosima.variable} ${dancingScript.variable} font-inter bg-hero`}
+        className={`${inter.variable} ${belanosima.variable} ${dancingScript.variable} ${mono.variable} font-inter bg-hero`}
       >
         {children}
       </body>

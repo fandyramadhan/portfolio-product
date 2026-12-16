@@ -1,21 +1,29 @@
-# Creative Design Portfolio — Hero Section
+# Product Designer & Engineer Portfolio
 
-Landing **hero section** portfolio bertema gelap dengan _wordmark loader_, teks raksasa **PORTFOLIO** beranimasi _scramble/decode_, dan tulisan kursif **Creative Design** ber-efek tulisan tangan (_trim path_). Dibangun dengan Next.js, Tailwind CSS, dan GSAP.
+Website portfolio satu halaman untuk **product designer / product engineer** bertema gelap dengan aksen amber. Dibuka dengan _wordmark loader_ dan hero **PORTFOLIO** beranimasi _scramble_, lalu section About, Case Studies, Archive, Services, Process, Experience, Testimonials dan Contact. Dibangun dengan Next.js, Tailwind CSS, GSAP dan Lenis (smooth scroll).
 
 ## ✨ Fitur
 
-- **Wordmark loader** (`CODESIGN`) — huruf slide up satu per satu, garis bawah ter-_draw_, lalu loader ter-_wipe_ sembari halaman muncul. Otomatis di-_skip_ pada kunjungan berikutnya dalam sesi yang sama (`sessionStorage`).
-- **Hero choreography** — setiap komponen slide-in berurutan (navbar → kartu → PORTFOLIO → gambar → Creative Design).
-- **Text scramble / decode** pada teks `PORTFOLIO`.
-- **Handwriting reveal** pada teks `Creative Design`.
-- Responsif & memakai font Google: **Inter**, **Belanosima**, **Dancing Script**.
+- **Wordmark loader** (`CODESIGN`) — otomatis di-_skip_ pada kunjungan berikutnya dalam satu sesi; scroll dikunci sampai loader selesai.
+- **Smooth scrolling (Lenis)** yang tersinkron dengan GSAP ScrollTrigger, termasuk anchor link `#section`.
+- **Header fixed** yang sembunyi saat scroll ke bawah + **menu fullscreen** beranimasi.
+- **Hero** dengan text scramble `PORTFOLIO` dan tulisan tangan `Product Design`.
+- **Marquee** skill miring dua arah yang bereaksi terhadap kecepatan & arah scroll.
+- **About** — statement yang menyala per kata mengikuti scroll, tumpukan foto yang terbuka saat hover, statistik count-up.
+- **Client logos** berjalan otomatis dan **objek 3D melayang** dengan parallax scroll.
+- **Case Studies** — card project bertumpuk (_sticky stacking_) dengan parallax cover, metrik & tag.
+- **Archive** — list semua project dengan preview gambar yang mengikuti kursor (desktop) / thumbnail (mobile).
+- **Services** (accordion), **Process** (4 langkah + progress bar), **Experience**, **Toolkit**, **Recognition**, **Testimonials**.
+- **Contact / footer** — email besar dengan tombol copy, jam lokal, wordmark raksasa yang ter-_reveal_ saat scroll.
+- Responsif (mobile → desktop) dan menghormati `prefers-reduced-motion`.
 
 ## 🧰 Tech Stack
 
 - [Next.js 14](https://nextjs.org/) (App Router)
 - [React 18](https://react.dev/) + **TypeScript**
 - [Tailwind CSS 3](https://tailwindcss.com/)
-- [GSAP 3](https://gsap.com/) + [@gsap/react](https://gsap.com/resources/React/) (`useGSAP`)
+- [GSAP 3](https://gsap.com/) + ScrollTrigger + [@gsap/react](https://gsap.com/resources/React/) (`useGSAP`)
+- [Lenis](https://lenis.darkroom.engineering/) (smooth scroll)
 - [Font Awesome 6](https://fontawesome.com/) (ikon)
 
 ## 🚀 Get Started
@@ -67,24 +75,39 @@ npm run start
 ```
 .
 ├── app/
-│   ├── globals.css        # Tailwind + keyframes animasi
-│   ├── layout.js          # Root layout + load font (Inter, Belanosima, Dancing Script)
-│   └── page.js            # Halaman utama (IntroGate + HeroSection)
+│   ├── globals.css             # Tailwind, keyframes, grain overlay
+│   ├── layout.js               # Root layout, font (Inter, Belanosima, Dancing Script, JetBrains Mono), metadata
+│   └── page.js                 # Susunan section
 ├── components/
-│   ├── HeroSection.jsx    # Hero section utama
-│   ├── IntroGate.tsx      # Gate loader → reveal konten halaman
-│   ├── Loader.tsx         # Wordmark loader (GSAP)
-│   └── ScrambleText.jsx   # Efek text scramble/decode
-├── public/assets/         # Gambar & logo (img-hero, img-about, logo-ipsum)
-└── tailwind.config.js     # Konfigurasi warna, font, & animasi
+│   ├── IntroGate.tsx / Loader.tsx  # Loader → reveal konten
+│   ├── SmoothScroll.jsx        # Lenis + ScrollTrigger + reveal [data-reveal]
+│   ├── SiteHeader.jsx          # Header fixed + menu fullscreen
+│   ├── HeroSection.jsx         # Hero
+│   ├── MarqueeBand.jsx         # Marquee skill
+│   ├── ClientLogos.jsx         # Strip logo klien (contoh)
+│   ├── AboutSection.jsx        # About + statistik
+│   ├── WorkSection.jsx         # Case studies (stacked cards)
+│   ├── ArchiveSection.jsx      # List semua project
+│   ├── ServicesSection.jsx     # Services accordion
+│   ├── ProcessSection.jsx      # Process
+│   ├── ExperienceSection.jsx   # Experience, toolkit, recognition
+│   ├── TestimonialsSection.jsx # Testimoni
+│   ├── JournalSection.jsx      # Artikel / latest notes
+│   ├── ContactSection.jsx      # CTA + footer
+│   ├── ScrambleText.jsx        # Efek text scramble
+│   └── ui.jsx                  # Komponen kecil (label, judul, tombol, ikon)
+├── data/content.js             # ⭐ SEMUA teks & data project ada di sini
+├── public/assets/              # Gambar hero/about, logo, cover project (projects/), aset 3D & artikel (gen/)
+└── tailwind.config.js          # Warna, font & animasi
 ```
 
 ## 🎨 Kustomisasi
 
-- **Brand loader** — ubah konstanta `BRAND` di [`components/Loader.tsx`](components/Loader.tsx).
-- **Warna & font** — atur di [`tailwind.config.js`](tailwind.config.js) (`hero: #010102`, `accent: #FFA705`).
-- **Aset gambar/logo** — ganti file di [`public/assets/`](public/assets/).
-- **Timing animasi** — sesuaikan `animationDelay` pada [`components/HeroSection.jsx`](components/HeroSection.jsx).
+- **Teks, project, experience, testimoni, email & sosial media** — semuanya di [`data/content.js`](data/content.js). Data project, experience, recognition dan testimoni saat ini masih **contoh**; ganti dengan milikmu sebelum dipublikasikan.
+- **Cover project** — ganti file di [`public/assets/projects/`](public/assets/projects/) (rasio 4:3, format webp).
+- **Brand loader** — konstanta `BRAND` di [`components/Loader.tsx`](components/Loader.tsx).
+- **Warna & font** — [`tailwind.config.js`](tailwind.config.js) (`hero: #010102`, `accent: #FFA705`).
+- **Kehalusan scroll** — opsi `lerp` di [`components/SmoothScroll.jsx`](components/SmoothScroll.jsx).
 
 ## ☕ Traktir Kopi
 
@@ -93,3 +116,10 @@ Kalau project ini bermanfaat dan kamu mau mendukung, boleh banget traktir kopi �
 **👉 [lynk.id/fandy.codesign](https://lynk.id/fandy.codesign)**
 
 Terima kasih banyak atas dukungannya! 🙏
+
+## 🌐 Ikuti / Connect
+
+Yuk follow & ngobrol soal desain dan coding:
+
+- 📸 **Instagram** — [@fandy.codesign](https://instagram.com/fandy.codesign)
+- 🎵 **TikTok** — [@fandy.codesign](https://tiktok.com/@fandy.codesign)

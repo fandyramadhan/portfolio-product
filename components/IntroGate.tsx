@@ -36,6 +36,8 @@ export default function IntroGate({ children }: { children: ReactNode }) {
   const handleComplete = () => {
     sessionStorage.setItem(SESSION_KEY, "1");
     document.body.style.overflow = "";
+    // Lets the smooth-scroll layer (Lenis) start once the overlay is gone.
+    window.dispatchEvent(new Event("intro:complete"));
   };
 
   return (

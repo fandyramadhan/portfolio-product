@@ -14,6 +14,7 @@ module.exports = {
         inter: ["var(--font-inter)", "sans-serif"],
         belanosima: ["var(--font-belanosima)", "sans-serif"],
         dancing: ["var(--font-dancing)", "cursive"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       keyframes: {
         "slide-in-left": {

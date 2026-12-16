@@ -22,3 +22,50 @@ body {
 .animate-write {
   animation: write-reveal 1.8s cubic-bezier(0.45, 0, 0.25, 1) both;
 }
+
+::selection {
+  background: #ffa705;
+  color: #010102;
+}
+
+/* Film-grain overlay to match the cinematic, dark art direction */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Client logo marquee (list is duplicated; gap-14 = 3.5rem) */
+@keyframes logos {
+  to {
+    transform: translateX(calc(-50% - 1.75rem));
+  }
+}
+
+/* Gentle idle float for decorative 3D shapes */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(6deg);
+  }
+}
+.animate-float {
+  animation: float 7s ease-in-out infinite;
+}
